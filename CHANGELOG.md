@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Security
 
+- The kit-token spec parser (`var(--token,fallback)`) added in this unreleased cycle used one regex that backtracked catastrophically on a long run of spaces followed by another character (CodeQL js/polynomial-redos; 5,000 spaces took 78 s). It is now parsed by hand in linear time, with a test that fails against the old pattern. It never reached a release, so no consumer needs to do anything.
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
 
 - Patch the Vite development dependency tree for GHSA-p4f5-76q4-ffq7; dev-server only; the published package is unchanged.
