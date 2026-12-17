@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **The default terminal theme follows the kit tokens.** `fancyDarkThemeTokens` writes each default colour as a react-fancy token with its old colour as the fallback (`var(--fancy-surface-dark,#09090b)`, `var(--fancy-p-accent-500,#8b5cf6)`, ...). `resolveFancyDarkTheme(el)` resolves them against the tokens in scope at `el`, and `<Terminal>` uses it when no `theme` is given, so a host that sets `--fancy-surface-dark` or a `--fancy-p-*` primitive repaints the terminal. `resolveTokenColor` / `tokenFallback` are exported for other engine palettes. **Nothing to do:** `fancyDarkTheme` is byte-identical, and with no token set the terminal looks exactly as before.
+
 ### Security
 
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.

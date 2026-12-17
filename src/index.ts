@@ -15,7 +15,8 @@ export type {
 } from "./hooks/use-terminal-session";
 
 // Theme
-export { fancyDarkTheme } from "./theme";
+export { fancyDarkTheme, fancyDarkThemeTokens, resolveFancyDarkTheme } from "./theme";
+export { resolveTokenColor, tokenFallback } from "./token-color";
 
 // Shells
 export { BUILTIN_SHELLS, resolveShell } from "./types";

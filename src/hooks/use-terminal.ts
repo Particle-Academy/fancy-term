@@ -8,7 +8,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import type { Terminal as XTerm } from "@xterm/xterm";
 import type { FitAddon } from "@xterm/addon-fit";
 import { loadedXterm, loadXterm, type XtermModules } from "../xterm-loader";
-import { fancyDarkTheme } from "../theme";
+import { resolveFancyDarkTheme } from "../theme";
 import { useTerminalFit } from "./use-terminal-fit";
 import { providerRead, providerWrite, readDataTransfer, resolveClipboard } from "../clipboard";
 import { copyPasteBehavior, resolveKeyAction } from "../copy-paste-mode";
@@ -169,7 +169,7 @@ export function useTerminal(
     const o = optsRef.current;
 
     const term = new XTermCtor({
-      theme: o.theme ?? fancyDarkTheme,
+      theme: o.theme ?? resolveFancyDarkTheme(el),
       // Only pass rows/cols when explicitly set. xterm validates these and
       // console-errors "rows/cols must be numeric" if handed `undefined`, rather
       // than falling back to its 80×24 default. Omit the keys instead.
