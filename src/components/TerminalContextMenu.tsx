@@ -67,11 +67,11 @@ export function TerminalContextMenu({
         zIndex: 2147483000,
         minWidth: 176,
         padding: 4,
-        background: "#18181b",
-        border: "1px solid #3f3f46",
+        background: "var(--fancy-surface-dark,#18181b)",
+        border: "1px solid var(--fancy-border-dark,#3f3f46)",
         borderRadius: 8,
         boxShadow: "0 10px 32px -8px rgba(0,0,0,.6)",
-        color: "#e4e4e7",
+        color: "var(--fancy-text-dark,#e4e4e7)",
         font: '13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
         userSelect: "none",
       }}
@@ -81,7 +81,7 @@ export function TerminalContextMenu({
           <div
             key={it.id}
             role="separator"
-            style={{ height: 1, margin: "4px 6px", background: "#3f3f46" }}
+            style={{ height: 1, margin: "4px 6px", background: "var(--fancy-surface-dark,#3f3f46)" }}
           />
         ) : (
           <button

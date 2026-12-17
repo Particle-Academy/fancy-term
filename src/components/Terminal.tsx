@@ -253,8 +253,8 @@ export const Terminal = forwardRef<TerminalHandle, TerminalProps>(function Termi
           alignItems: "center",
           gap: 8,
           padding: "4px 6px",
-          background: "#09090b",
-          borderBottom: "1px solid #27272a",
+          background: "var(--fancy-surface-dark,#09090b)",
+          borderBottom: "1px solid var(--fancy-border-dark,#27272a)",
         }}
       >
         <ShellSwitcher
