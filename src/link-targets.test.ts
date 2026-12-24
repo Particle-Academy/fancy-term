@@ -101,6 +101,20 @@ describe("resolveFilePath / fileLinkUrl", () => {
     expect(resolveFilePath(["C:", "x", "y.ts"].join(BS), "/p")).toBe("C:/x/y.ts");
   });
 
+  it("trims the root's trailing slashes, all of them", () => {
+    expect(resolveFilePath("a.ts", "/p///")).toBe("/p/a.ts");
+    expect(resolveFilePath("a.ts", "/")).toBe("/a.ts");
+    expect(resolveFilePath("a.ts", "///")).toBe("/a.ts");
+  });
+
+  it("reads a root full of slashes in linear time", () => {
+    // The root can be the directory a shell reported, so it is not trusted text.
+    const root = "/p" + "/".repeat(100_000) + "x";
+    const start = performance.now();
+    expect(resolveFilePath("a.ts", root)).toBe("/p/x/a.ts");
+    expect(performance.now() - start).toBeLessThan(2_000);
+  }, 120_000);
+
   it("leaves ~ for the host, which knows the home directory", () => {
     expect(resolveFilePath("~/notes/a.md", "/p")).toBe("~/notes/a.md");
   });

@@ -14,12 +14,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-24
+
 ### Added
 
 - **The default terminal theme follows the kit tokens.** `fancyDarkThemeTokens` writes each default colour as a react-fancy token with its old colour as the fallback (`var(--fancy-surface-dark,#09090b)`, `var(--fancy-p-accent-500,#8b5cf6)`, ...). `resolveFancyDarkTheme(el)` resolves them against the tokens in scope at `el`, and `<Terminal>` uses it when no `theme` is given, so a host that sets `--fancy-surface-dark` or a `--fancy-p-*` primitive repaints the terminal. `resolveTokenColor` / `tokenFallback` are exported for other engine palettes. **Nothing to do:** `fancyDarkTheme` is byte-identical, and with no token set the terminal looks exactly as before.
 
 ### Security
 
+- **File links resolve in linear time.** A root directory with a very long run of
+  slashes made `resolveFilePath` take time proportional to the square of its
+  length, and the root can come from the directory a shell reported. The result
+  is unchanged. Consumers do nothing.
 - The kit-token spec parser (`var(--token,fallback)`) added in this unreleased cycle used one regex that backtracked catastrophically on a long run of spaces followed by another character (CodeQL js/polynomial-redos; 5,000 spaces took 78 s). It is now parsed by hand in linear time, with a test that fails against the old pattern. It never reached a release, so no consumer needs to do anything.
 - Patch the cross-spawn development dependency tree for GHSA-ghv9-86vm-4v8m on Windows; the published package is unchanged.
 

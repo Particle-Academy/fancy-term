@@ -297,6 +297,13 @@ function isAbsolute(path: string): boolean {
   return path.startsWith("/") || path.startsWith(BACKSLASH) || /^[A-Za-z]:[/]/.test(path.split(BACKSLASH).join("/"));
 }
 
+/** Without its trailing slashes. A loop, because a `[/]+$` pattern is quadratic on a long run of them. */
+function trimEndSlashes(path: string): string {
+  let end = path.length;
+  while (end > 0 && path[end - 1] === "/") end--;
+  return path.slice(0, end);
+}
+
 /**
  * `path` resolved against `root`, with forward slashes and `.` / `..` collapsed.
  * Absolute paths are kept (only their slashes change); `~` is left for the host,
@@ -305,7 +312,7 @@ function isAbsolute(path: string): boolean {
 export function resolveFilePath(path: string, root?: string): string {
   const slashed = path.split(BACKSLASH).join("/");
   if (slashed.startsWith("~")) return slashed;
-  const joined = isAbsolute(slashed) || !root ? slashed : `${root.split(BACKSLASH).join("/").replace(/[/]+$/, "")}/${slashed}`;
+  const joined = isAbsolute(slashed) || !root ? slashed : `${trimEndSlashes(root.split(BACKSLASH).join("/"))}/${slashed}`;
 
   const leadingSlash = joined.startsWith("/");
   const out: string[] = [];
