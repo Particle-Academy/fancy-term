@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **An invalid colour in a token gives the fallback, not black.** The default terminal theme painted black when a `--fancy-*` token held something that is not a colour (a typo, for example). It now paints the token's fallback. Nothing to do.
+
 ## [0.9.0] - 2026-12-24
 
 ### Added
