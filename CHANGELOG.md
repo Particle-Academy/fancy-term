@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-26
+
 ### Changed
 
 - **The shell switcher and the context menu's hover and disabled colours read the kit's `--fancy-*` tokens.** They use the `-dark` roles, because this chrome is always dark: `--fancy-surface-dark`, `--fancy-surface-muted-dark`, `--fancy-border-dark`, `--fancy-text-dark`, `--fancy-text-muted-dark`, `--fancy-text-faint-dark`, and `--fancy-p-accent-500` for the selected shell, each with today's colour as the fallback. The terminal's own ANSI palette is unchanged. **What to do:** normally nothing. With no token set every colour is the same. If your app already sets these tokens, look at both menus once after upgrading.
