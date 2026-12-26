@@ -14,6 +14,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The shell switcher and the context menu's hover and disabled colours read the kit's `--fancy-*` tokens.** They use the `-dark` roles, because this chrome is always dark: `--fancy-surface-dark`, `--fancy-surface-muted-dark`, `--fancy-border-dark`, `--fancy-text-dark`, `--fancy-text-muted-dark`, `--fancy-text-faint-dark`, and `--fancy-p-accent-500` for the selected shell, each with today's colour as the fallback. The terminal's own ANSI palette is unchanged. **What to do:** normally nothing. With no token set every colour is the same. If your app already sets these tokens, look at both menus once after upgrading.
+
+### Fixed
+
+- **The context menu's separator stays visible under a theme.** It read `--fancy-surface-dark`, the menu's own background, so setting that token hid it. It now reads `--fancy-border-dark`. With no token set it is the same grey. Nothing to do.
+
 ## [0.9.1] - 2026-12-25
 
 ### Fixed

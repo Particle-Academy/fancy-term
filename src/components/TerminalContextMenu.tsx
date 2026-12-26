@@ -81,7 +81,7 @@ export function TerminalContextMenu({
           <div
             key={it.id}
             role="separator"
-            style={{ height: 1, margin: "4px 6px", background: "var(--fancy-surface-dark,#3f3f46)" }}
+            style={{ height: 1, margin: "4px 6px", background: "var(--fancy-border-dark,#3f3f46)" }}
           />
         ) : (
           <button
@@ -96,7 +96,7 @@ export function TerminalContextMenu({
               onClose();
             }}
             onMouseEnter={(e) => {
-              if (!it.disabled) e.currentTarget.style.background = "#27272a";
+              if (!it.disabled) e.currentTarget.style.background = "var(--fancy-surface-muted-dark,#27272a)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.background = "transparent";
@@ -111,7 +111,7 @@ export function TerminalContextMenu({
               border: "none",
               borderRadius: 5,
               background: "transparent",
-              color: it.disabled ? "#52525b" : "inherit",
+              color: it.disabled ? "var(--fancy-text-faint-dark,#52525b)" : "inherit",
               cursor: it.disabled ? "default" : "pointer",
               font: "inherit",
             }}

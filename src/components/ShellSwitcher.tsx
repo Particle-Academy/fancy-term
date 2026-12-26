@@ -22,12 +22,13 @@ export interface ShellSwitcherProps {
   disabled?: boolean;
 }
 
-const PANEL_BG = "#18181b"; // zinc-900
-const BORDER = "#3f3f46"; // zinc-700
-const FG = "#e4e4e7"; // zinc-200
-const MUTED = "#a1a1aa"; // zinc-400
-const ACCENT = "#8b5cf6"; // violet-500
-const HOVER_BG = "#27272a"; // zinc-800
+// The switcher is always dark, so it reads the kit's `-dark` roles.
+const PANEL_BG = "var(--fancy-surface-dark,#18181b)"; // zinc-900
+const BORDER = "var(--fancy-border-dark,#3f3f46)"; // zinc-700
+const FG = "var(--fancy-text-dark,#e4e4e7)"; // zinc-200
+const MUTED = "var(--fancy-text-muted-dark,#a1a1aa)"; // zinc-400
+const ACCENT = "var(--fancy-p-accent-500,#8b5cf6)"; // violet-500
+const HOVER_BG = "var(--fancy-surface-muted-dark,#27272a)"; // zinc-800
 
 /**
  * Compact, accessible shell picker styled to the Fancy dark theme. Self-contained
