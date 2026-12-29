@@ -66,6 +66,11 @@ export function TerminalContextMenu({
         top: pos.y,
         zIndex: 2147483000,
         minWidth: 176,
+        // 8px on each side, the margin clampMenuPosition keeps.
+        maxHeight: "calc(100vh - 16px)",
+        boxSizing: "border-box",
+        overflowY: "auto",
+        overscrollBehavior: "contain",
         padding: 4,
         background: "var(--fancy-surface-dark,#18181b)",
         border: "1px solid var(--fancy-border-dark,#3f3f46)",

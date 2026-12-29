@@ -14,6 +14,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-28
+
+### Fixed
+
+- **The right-click menu and the shell list scroll when they are long.** The menu could be taller than the window, and its last items could not be reached. It now stops 8px from the window's edges and scrolls. The shell list stops at 320px, or 60% of a small window. **What to do:** nothing.
+
 ## [0.10.0] - 2026-12-26
 
 ### Changed
