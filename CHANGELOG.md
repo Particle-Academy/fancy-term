@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Reading the terminal's text is quick when a long empty stretch stands above the last line. Nothing to do.
+
 ## [0.10.1] - 2026-12-28
 
 ### Fixed

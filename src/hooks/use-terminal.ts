@@ -37,7 +37,9 @@ function readBuffer(term: XTerm | null): string {
     const line = buf.getLine(i);
     if (line) lines.push(line.translateToString(true));
   }
-  return lines.join("\n").replace(/\n+$/, "");
+  // Empty lines off the end one by one: a pattern anchored at the end is slow on a long empty stretch in the middle.
+  while (lines.length > 0 && lines[lines.length - 1] === "") lines.pop();
+  return lines.join("\n");
 }
 
 /**
